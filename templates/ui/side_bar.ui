@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>sideBar</class>
+ <widget class="QWidget" name="sideBar">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Side Bar</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QPushButton" name="submitBtn">
+     <property name="text">
+      <string>Submit</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="height" native="true">
+     <layout class="QHBoxLayout" name="horizontalLayout_2"/>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="width" native="true">
+     <layout class="QHBoxLayout" name="horizontalLayout_7"/>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="citizenCount" native="true">
+     <layout class="QHBoxLayout" name="horizontalLayout"/>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="hospitalCount" native="true">
+     <layout class="QHBoxLayout" name="horizontalLayout_3"/>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="supplyVehicleCount" native="true">
+     <layout class="QHBoxLayout" name="horizontalLayout_6"/>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="maxHouseCapacity" native="true">
+     <layout class="QHBoxLayout" name="horizontalLayout_5"/>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="maxHospitalCapacity" native="true">
+     <layout class="QHBoxLayout" name="horizontalLayout_4"/>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

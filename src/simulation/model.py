@@ -28,6 +28,8 @@ class Citizen(CellAgent):
         self.cell = None
         self.house = None
 
+        self.type = 0
+
         pass
 
     def move(self):
@@ -45,6 +47,7 @@ class Hospital(CellAgent):
         super().__init__(model)
         self.bed_count = bed_count
         self.cell = None
+        self.type = 1
         pass
 
     def provide_treatment(self):
@@ -58,6 +61,7 @@ class House(CellAgent):
         self.capacity = capacity
         self.residents = None
         self.cell = None
+        self.type = 2
         pass
 
 class WareHouse(CellAgent):
@@ -66,6 +70,7 @@ class WareHouse(CellAgent):
         super().__init__(model)
         self.cell = None
         self.supply_vehicles = list()
+        self.type = 3
 
 class SupplyVehicle(CellAgent):
 
@@ -73,6 +78,7 @@ class SupplyVehicle(CellAgent):
         super().__init__(model)
         self.cell = None
         self.warehouse = None
+        self.type = 4
         pass
 
     def drive_to_hospital(self):
@@ -80,17 +86,17 @@ class SupplyVehicle(CellAgent):
 
 class EpiFlowModel(Model):
 
-    def __init__(self, width, height, max_house_capacity = 7, max_hospital_capacity = 500, citizen_count=100_000, hospital_count = 10,
-        supply_vehicle_count = 10, rng = None):
+    def __init__(self, width, height, maxHouseCapacity = 7, maxHospitalCapacity = 500, citizenCount=100_000, hospitalCount = 10,
+        supplyVehicleCount = 10, rng = None):
         super().__init__(rng=rng)
 
-        self.citizen_count = citizen_count
-        self.hospital_count = hospital_count
-        self.supply_vehicle_count = supply_vehicle_count
+        self.citizen_count = citizenCount
+        self.hospital_count = hospitalCount
+        self.supply_vehicle_count = supplyVehicleCount
         self.width = width
         self.height = height
-        self.max_house_capacity = max_house_capacity
-        self.max_hospital_capacity = max_hospital_capacity
+        self.max_house_capacity = maxHouseCapacity
+        self.max_hospital_capacity = maxHospitalCapacity
         self.occupancy = None # incomplete
         self.city_grid = OrthogonalMooreGrid(dimensions=(self.width, self.height), torus=True, random=self.random)
 
@@ -138,7 +144,7 @@ class EpiFlowModel(Model):
         citizens_housed = 0
         for house in self.houses:
             house.cell = city_grid[i]
-            house.residents = random_citizen[citizens_housed : citizens_housed + house.capacity]
+            house.residents = random_citizen[citizens_housed : citizens_housed + house.capacity - 1]
             citizens_housed += house.capacity
 
             for resident in house.residents:
@@ -154,11 +160,18 @@ class EpiFlowModel(Model):
             supply_vehicle.warehouse = self.warehouse
 
 
-    def display_grid(self):
+    def display_grid_fill(self):
         for x in range(self.height):
             for y in range(self.width):
                 cell = self.city_grid[(x, y)]
                 print(len(cell.agents), end=" ")
+            print()
+
+    def display_grid(self):
+        for x in range(self.height):
+            for y in range(self.width):
+                cell = self.city_grid[(x, y)]
+                print([a.type for a in cell.agents], end=" ")
             print()
 
 
