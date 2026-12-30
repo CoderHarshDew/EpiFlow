@@ -3,6 +3,8 @@ from PySide6.QtWidgets import QApplication, QWidget, QLabel, QTextEdit, QPushBut
 import sys
 from pathlib import Path
 from src.core.utils import to_camel_case
+from src.simulation.model import EpiFlowModel
+from src.ui.filters import MultiTextFilter
 
 app = QApplication(sys.argv)
 loader = QUiLoader()
@@ -12,6 +14,8 @@ INPUT_FIELDS = [
     "Height", "Width", "Citizen Count", "Hospital Count", "Supply Vehicle Count",
     "Max House Capacity", "Max Hospital Capacity"
 ]
+
+
 
 def load_uis():
     main_win = loader.load(UIS_DIR / "main_win.ui")
@@ -39,15 +43,19 @@ def mk_input_fields(side_bar):
 
     return input_fields, side_bar
 
-def submit(input_fields):
+def submit(input_fields, input_feedback_label):
     arguments = dict()
     for input_field in input_fields.values():
         t = input_field.objectName()
         val = input_field.findChild(QTextEdit, t + "Input").toPlainText()
-        arguments[t] = val
-        print(val)
-
-    print("submitted")
+        if val.isdigit():
+            arguments[t] = int(val)
+        else:
+            msg = f"Invalid Input for {input_field.findChild(QLabel, t + 'Label').text()}, needs int provided: {val}"
+            input_feedback_label.setText(msg)
+            return
+    model = EpiFlowModel(**arguments)
+    model.display_grid()
 
 
 def load_frontend():
@@ -55,8 +63,18 @@ def load_frontend():
 
     slot_side_bar = main_win.findChild(QWidget, "sideBar")
     input_fields, side_bar = mk_input_fields(side_bar)
+    input_feedback_label = side_bar.findChild(QLabel, "inputFeedback")
     submit_btn = side_bar.findChild(QPushButton, "submitBtn")
-    submit_btn.clicked.connect(lambda: submit(input_fields))
+    submit_btn.clicked.connect(lambda: submit(input_fields, input_feedback_label))
+
+    key_filter = MultiTextFilter(submit_btn.click, parent=main_win)
+
+    for input_field in input_fields.values():
+        t = input_field.objectName()
+        input_box = input_field.findChild(QTextEdit, t + "Input")
+        input_box.installEventFilter(key_filter)
+
+
 
     slot_side_bar.layout().addWidget(side_bar)
 

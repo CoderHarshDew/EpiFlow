@@ -22,6 +22,16 @@
     </widget>
    </item>
    <item>
+    <widget class="QLabel" name="inputFeedback">
+     <property name="text">
+      <string/>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QWidget" name="height" native="true">
      <layout class="QHBoxLayout" name="horizontalLayout_2"/>
     </widget>

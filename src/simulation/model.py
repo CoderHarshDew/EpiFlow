@@ -119,7 +119,7 @@ class EpiFlowModel(Model):
         citizens_placed = 0
 
         while citizens_placed != self.citizen_count:
-            t = self.random.randint(1, self.max_house_capacity+1)
+            t = self.random.randint(2, self.max_house_capacity+1)
             if self.citizen_count - citizens_placed >= t:
                 house_occupancies.append(t)
                 citizens_placed += t
@@ -144,7 +144,7 @@ class EpiFlowModel(Model):
         citizens_housed = 0
         for house in self.houses:
             house.cell = city_grid[i]
-            house.residents = random_citizen[citizens_housed : citizens_housed + house.capacity - 1]
+            house.residents = random_citizen[citizens_housed : citizens_housed + house.capacity-1]
             citizens_housed += house.capacity
 
             for resident in house.residents:
