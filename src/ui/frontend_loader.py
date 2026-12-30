@@ -57,6 +57,14 @@ def submit(input_fields, input_feedback_label):
     model = EpiFlowModel(**arguments)
     model.display_grid()
 
+def toggle_sidebar(obj, btn):
+    if obj.isHidden():
+        obj.show()
+        btn.setText("<")
+    else:
+        obj.hide()
+        btn.setText(">")
+
 
 def load_frontend():
     main_win, side_bar = load_uis()
@@ -66,6 +74,8 @@ def load_frontend():
     input_feedback_label = side_bar.findChild(QLabel, "inputFeedback")
     submit_btn = side_bar.findChild(QPushButton, "submitBtn")
     submit_btn.clicked.connect(lambda: submit(input_fields, input_feedback_label))
+    sidebar_btn = main_win.findChild(QWidget, 'titleBar').findChild(QPushButton, 'sideBarBtn')
+    sidebar_btn.clicked.connect(lambda: toggle_sidebar(side_bar, sidebar_btn))
 
     key_filter = MultiTextFilter(submit_btn.click, parent=main_win)
 

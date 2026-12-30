@@ -21,9 +21,9 @@
        <widget class="QWidget" name="titleBar" native="true">
         <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,10">
          <item>
-          <widget class="QPushButton" name="openSideBarBtn">
+          <widget class="QPushButton" name="sideBarBtn">
            <property name="text">
-            <string>&gt;</string>
+            <string>&lt;</string>
            </property>
           </widget>
          </item>
